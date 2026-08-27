@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentBridge AI — Intelligent CV Screening & Candidate Ranking</title>
+  <meta name="description" content="AI-powered recruitment assistant that screens CVs, ranks candidates, and identifies the best fit for your role — built for TalentBridge Consulting." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- PDF.js (client-side PDF parsing) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background Orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── Top Navigation ────────────────────────────────────────────────── -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand">
+      <div class="nav-logo" aria-hidden="true">🎯</div>
+      <span>TalentBridge <strong>AI</strong></span>
+      <span class="nav-badge">BuildFest 2026</span>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       SCREEN 1: LANDING
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <main id="screen-landing" class="screen active" role="main">
+    <div class="landing-container">
+
+      <!-- Hero -->
+      <section class="landing-hero" aria-labelledby="hero-heading">
+        <div class="hero-content">
+          <div class="hero-eyebrow" aria-label="AI for Business and Productivity track">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            AI for Business &amp; Productivity · Case Study 3
+          </div>
+
+          <h1 class="hero-title" id="hero-heading">
+            Hire Smarter.<br />
+            <span class="highlight">Screen Faster.</span>
+          </h1>
+
+          <p class="hero-desc">
+            TalentBridge AI uses Gemini AI to instantly screen candidate CVs against your job description — scoring, ranking, and explaining every result so your recruiters can focus on what matters.
+          </p>
+
+          <div class="hero-actions">
+            <button id="btn-get-started" class="btn btn-primary btn-lg">
+              🚀 Start Screening
+            </button>
+            <button id="btn-demo" class="btn btn-secondary btn-lg">
+              ▶ Load Demo
+            </button>
+          </div>
+
+          <div class="hero-stats" role="list" aria-label="Key capabilities">
+            <div class="stat-item" role="listitem">
+              <div class="stat-number">0–100</div>
+              <div class="stat-label">AI Match Score</div>
+            </div>
+            <div class="stat-item" role="listitem">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Scoring Dimensions</div>
+            </div>
+            <div class="stat-item" role="listitem">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">CVs Supported</div>
+            </div>
+            <div class="stat-item" role="listitem">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Client-Side</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual (Animated Preview Card) -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card">
+            <div class="visual-header">
+              <span class="visual-title">Candidate Ranking</span>
+              <span class="visual-badge">AI Complete</span>
+            </div>
+
+            <div class="visual-candidate">
+              <div class="vc-avatar" style="background: rgba(79,172,254,0.15);">👨🏿</div>
+              <div class="vc-name">Emeka Nwosu</div>
+              <div class="vc-bar-wrap">
+                <div class="vc-bar"><div class="vc-bar-fill" style="width:92%; background:#22c55e;"></div></div>
+              </div>
+              <div class="vc-score" style="color:#22c55e">92</div>
+            </div>
+
+            <div class="visual-candidate">
+              <div class="vc-avatar" style="background: rgba(99,102,241,0.15);">👨🏿</div>
+              <div class="vc-name">Adebayo Okonkwo</div>
+              <div class="vc-bar-wrap">
+                <div class="vc-bar"><div class="vc-bar-fill" style="width:81%; background:#84cc16;"></div></div>
+              </div>
+              <div class="vc-score" style="color:#84cc16">81</div>
+            </div>
+
+            <div class="visual-candidate">
+              <div class="vc-avatar" style="background: rgba(168,85,247,0.15);">👨🏿</div>
+              <div class="vc-name">Seun Adeyemi</div>
+              <div class="vc-bar-wrap">
+                <div class="vc-bar"><div class="vc-bar-fill" style="width:74%; background:#eab308;"></div></div>
+              </div>
+              <div class="vc-score" style="color:#eab308">74</div>
+            </div>
+
+            <div class="visual-candidate">
+              <div class="vc-avatar" style="background: rgba(34,197,94,0.1);">👩🏿</div>
+              <div class="vc-name">Chisom Eze</div>
+              <div class="vc-bar-wrap">
+                <div class="vc-bar"><div class="vc-bar-fill" style="width:51%; background:#f97316;"></div></div>
+              </div>
+              <div class="vc-score" style="color:#f97316">51</div>
+            </div>
+
+            <div class="visual-candidate">
+              <div class="vc-avatar" style="background: rgba(239,68,68,0.1);">👩🏿</div>
+              <div class="vc-name">Fatima Bello</div>
+              <div class="vc-bar-wrap">
+                <div class="vc-bar"><div class="vc-bar-fill" style="width:22%; background:#ef4444;"></div></div>
+              </div>
+              <div class="vc-score" style="color:#ef4444">22</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="features-section" aria-labelledby="features-heading">
+        <p class="features-eyebrow">What it does</p>
+        <h2 class="features-title" id="features-heading">Everything a recruiter needs, powered by AI</h2>
+        <div class="features-grid" role="list">
+          <div class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">📋</div>
+            <div class="feature-name">JD-Based Matching</div>
+            <div class="feature-desc">Paste any job description. The AI extracts requirements and scores each CV against them precisely.</div>
+          </div>
+          <div class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">🔍</div>
+            <div class="feature-name">Deep CV Extraction</div>
+            <div class="feature-desc">Upload PDF or text CVs. Skills, experience, education, and certifications are automatically extracted.</div>
+          </div>
+          <div class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <div class="feature-name">Explainable Scoring</div>
+            <div class="feature-desc">Every score is broken into 4 dimensions with evidence-backed reasoning you can trust.</div>
+          </div>
+          <div class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">⚠️</div>
+            <div class="feature-name">Gap Analysis</div>
+            <div class="feature-desc">Critical and minor gaps are flagged per candidate, so you know exactly what to probe in interviews.</div>
+          </div>
+          <div class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">⭐</div>
+            <div class="feature-name">Smart Shortlisting</div>
+            <div class="feature-desc">AI recommends a shortlist automatically. Recruiters review and adjust — humans stay in control.</div>
+          </div>
+          <div class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">❓</div>
+            <div class="feature-name">Interview Questions</div>
+            <div class="feature-desc">Get tailored interview questions for each candidate based on their specific profile and gaps.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Submission Info -->
+      <section class="about-strip" aria-label="Competition information">
+        <h3>📌 About This Solution</h3>
+        <div class="about-grid">
+          <div class="about-item">
+            <strong>Competition</strong>
+            BuildFest 2026 — AI for Business &amp; Productivity
+          </div>
+          <div class="about-item">
+            <strong>Case Study</strong>
+            Case Study 3 — AI HR &amp; Recruitment Bot (TalentBridge Consulting)
+          </div>
+          <div class="about-item">
+            <strong>AI Model</strong>
+            Google Gemini 2.0 Flash (via Gemini API)
+          </div>
+          <div class="about-item">
+            <strong>Stack</strong>
+            HTML · Vanilla CSS · JavaScript · PDF.js · Gemini API
+          </div>
+          <div class="about-item">
+            <strong>Architecture</strong>
+            Fully client-side — no backend, no data storage
+          </div>
+          <div class="about-item">
+            <strong>Responsible AI</strong>
+            AI supports recruiters; hiring decisions remain with humans
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       SCREEN 2: SETUP
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section id="screen-setup" class="screen" aria-label="Analysis setup">
+    <div class="setup-container">
+      <div class="setup-title-row">
+        <button class="back-btn" onclick="document.getElementById('screen-landing').classList.add('active'); document.getElementById('screen-setup').classList.remove('active');" aria-label="Go back to landing page">← Back</button>
+        <div>
+          <h2>Configure Your Analysis</h2>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+
+        <!-- API Key Panel -->
+        <div class="panel" role="group" aria-labelledby="api-key-heading">
+          <div class="panel-title" id="api-key-heading">🔑 Gemini API Key</div>
+          <p class="panel-subtitle">Required to power the AI analysis. Your key is never stored.</p>
+
+          <label class="field-label" for="api-key-input">API Key</label>
+          <p class="field-hint">Get your free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color: var(--accent-blue);">aistudio.google.com/apikey</a></p>
+          <div class="input-row">
+            <input
+              id="api-key-input"
+              type="password"
+              class="input-field"
+              placeholder="AIza..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Gemini API Key"
+            />
+            <button id="btn-validate-key" class="btn btn-secondary btn-sm" disabled aria-label="Validate API key">Validate</button>
+          </div>
+          <div id="key-status" class="key-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- JD Panel -->
+        <div class="panel" role="group" aria-labelledby="jd-heading" style="grid-row: span 2;">
+          <div class="panel-title" id="jd-heading">📄 Job Description</div>
+          <p class="panel-subtitle">Paste the full job description including requirements, responsibilities, and qualifications.</p>
+
+          <textarea
+            id="jd-textarea"
+            class="textarea-jd"
+            placeholder="Paste your job description here...
+
+Example:
+Senior Software Engineer
+Requirements:
+- 5+ years of experience
+- React.js, Node.js, TypeScript
+- PostgreSQL, REST APIs
+- AWS / cloud experience
+..."
+            aria-label="Job description"
+          ></textarea>
+        </div>
+
+        <!-- CV Upload Panel -->
+        <div class="panel" role="group" aria-labelledby="cv-heading">
+          <div class="panel-title" id="cv-heading">📁 Candidate CVs</div>
+          <p class="panel-subtitle">Upload PDF or TXT files. Multiple CVs supported.</p>
+
+          <div
+            id="cv-upload-area"
+            class="upload-area"
+            role="button"
+            tabindex="0"
+            aria-label="Click or drag and drop CV files here"
+            onkeypress="if(event.key==='Enter')document.getElementById('cv-file-input').click()"
+          >
+            <div class="upload-icon" aria-hidden="true">📂</div>
+            <div class="upload-text">Click or drag &amp; drop CVs here</div>
+            <div class="upload-hint">PDF or TXT files · Multiple files allowed</div>
+            <div id="file-count" class="upload-count">No files uploaded yet</div>
+          </div>
+
+          <input
+            id="cv-file-input"
+            type="file"
+            multiple
+            accept=".pdf,.txt,application/pdf,text/plain"
+            style="display:none"
+            aria-hidden="true"
+          />
+
+          <div id="file-list" class="file-list" role="list" aria-label="Uploaded CV files"></div>
+        </div>
+
+        <!-- Analyse CTA -->
+        <div class="analyse-cta" role="group" aria-labelledby="cta-heading">
+          <div class="analyse-cta-title" id="cta-heading">Ready to Screen?</div>
+          <p class="analyse-cta-sub">The AI will extract, analyse, and score each candidate against your job description.</p>
+          <button id="btn-analyse" class="btn btn-primary btn-lg" disabled aria-label="Start AI analysis">
+            🤖 Run AI Analysis
+          </button>
+          <div id="analyse-hint" role="status" aria-live="polite" style="color: var(--text-muted); font-size: 0.78rem; margin-top: 0.5rem;"></div>
+          <p style="margin-top: 1rem; font-size: 0.78rem; color: var(--text-muted);">
+            No demo data?
+            <button id="btn-load-demo" class="demo-link" aria-label="Load demo job description and CVs">Load demo JD &amp; CVs →</button>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       SCREEN 3: PROCESSING
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section id="screen-processing" class="screen" aria-label="AI analysis in progress" aria-live="polite">
+    <div class="processing-container">
+      <div class="processing-brain" aria-hidden="true">🧠</div>
+      <h2 class="processing-title">AI Analysis in Progress</h2>
+      <p class="processing-subtitle">Gemini is reviewing each candidate. This may take 30–90 seconds.</p>
+
+      <div class="processing-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Analysis progress">
+        <div id="processing-bar-fill" class="processing-bar-fill"></div>
+      </div>
+      <div class="processing-pct-row">
+        <span id="processing-status" aria-live="polite">Starting...</span>
+        <span id="processing-pct">0%</span>
+      </div>
+
+      <div id="processing-log" class="processing-log" role="log" aria-label="Analysis activity log" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       SCREEN 4: RESULTS
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section id="screen-results" class="screen" aria-label="Analysis results">
+    <div class="results-container">
+
+      <!-- Header -->
+      <header class="results-header">
+        <div class="results-title-group">
+          <h2>Screening Results</h2>
+          <p>Candidates ranked by AI match score. Click any card to see the full profile.</p>
+        </div>
+        <div class="results-actions">
+          <button id="btn-back-to-setup" class="btn btn-ghost btn-sm" aria-label="Back to setup screen">← New Analysis</button>
+          <div class="shortlist-btn-wrap">
+            <button id="btn-shortlist" class="btn btn-primary btn-sm" aria-label="View shortlisted candidates">
+              ⭐ View Shortlist
+            </button>
+            <span id="shortlist-count" class="shortlist-badge" aria-label="Shortlisted candidates count">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cohort Summary -->
+      <section id="cohort-summary" class="cohort-summary" aria-labelledby="cohort-heading">
+        <h4 id="cohort-heading">Talent Pool Overview</h4>
+        <div class="cohort-grid">
+          <div class="cohort-stat">
+            <div id="cohort-total" class="cohort-stat-value">—</div>
+            <div class="cohort-stat-label">Total Candidates</div>
+          </div>
+          <div class="cohort-stat">
+            <div id="cohort-shortlisted" class="cohort-stat-value">—</div>
+            <div class="cohort-stat-label">Recommended</div>
+          </div>
+          <div class="cohort-stat">
+            <div id="cohort-top-pick" class="cohort-stat-value" style="font-size:1rem;">—</div>
+            <div class="cohort-stat-label">Top Pick</div>
+          </div>
+          <div class="cohort-stat">
+            <div><span id="cohort-quality" class="cohort-badge">—</span></div>
+            <div class="cohort-stat-label">Pool Quality</div>
+          </div>
+        </div>
+        <p id="cohort-insight" class="cohort-insight"></p>
+        <div class="cohort-risk-row">
+          <span class="risk-label">Hiring Risk:</span>
+          <span id="cohort-risk" class="risk-badge">—</span>
+          <span id="cohort-risk-reason"></span>
+        </div>
+        <div class="cohort-next">
+          <strong>Recommended Next Steps:</strong>
+          <ul id="cohort-next-steps"></ul>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <div class="results-controls">
+        <div class="results-controls-left">
+          <span id="results-count" aria-live="polite"></span>
+          <select id="filter-select" class="filter-select" aria-label="Filter candidates">
+            <option value="all">All Candidates</option>
+            <option value="shortlisted">Shortlisted Only</option>
+            <option value="strong">Strong Match (75+)</option>
+            <option value="poor">Poor Match (&lt;60)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Candidate Cards Grid -->
+      <div id="candidate-cards" class="candidate-cards" role="list" aria-label="Candidate results"></div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       CANDIDATE DETAIL MODAL
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-candidate-name">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <button id="modal-close" class="modal-close" aria-label="Close candidate detail">×</button>
+      </div>
+      <div id="modal-body" class="modal-body" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       SHORTLIST VIEW (Overlay)
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section id="shortlist-view" class="shortlist-view" aria-label="Candidate shortlist" role="region">
+    <div class="shortlist-container">
+      <div class="shortlist-header">
+        <h2>⭐ Candidate Shortlist</h2>
+        <p>AI-recommended candidates for recruiter review. Final hiring decisions remain with your team.</p>
+        <div class="shortlist-actions">
+          <button id="btn-back-to-results" class="btn btn-ghost btn-sm" aria-label="Back to results">← Back to Results</button>
+          <button id="btn-print-shortlist" class="btn btn-secondary btn-sm" aria-label="Print shortlist report">🖨 Print Report</button>
+        </div>
+      </div>
+      <div id="shortlist-candidates" role="list" aria-label="Shortlisted candidates"></div>
+    </div>
+  </section>
+
+  <!-- ── Scripts ─────────────────────────────────────────────────────── -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
